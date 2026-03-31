@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kings Haveli – Multi-Cuisine Restaurant & Banquet Hall | Markapur</title>
+<meta name="description" content="Kings Haveli - Premium Multi-Cuisine Restaurant & Banquet Hall in Markapur, AP. Dine-in, Home Delivery, Banquet Events. Call 7981562535.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96D;
+    --gold-pale: #F5E6B8;
+    --maroon: #6B1A1A;
+    --maroon-dark: #4A0E0E;
+    --maroon-deep: #2D0808;
+    --cream: #FAF6EE;
+    --warm-white: #FDF9F3;
+    --dark: #1A0A0A;
+    --text-muted: #8B7355;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--maroon-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    background: rgba(26,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    transition: all 0.4s;
+  }
+
+  nav.scrolled {
+    height: 60px;
+    background: rgba(26,10,10,0.98);
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-crown {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    clip-path: polygon(50% 0%, 0% 40%, 20% 100%, 80% 100%, 100% 40%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-size: 0.55rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--gold-pale);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream);
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--maroon-deep) !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    transition: all 0.3s !important;
+  }
+
+  .nav-cta:hover {
+    box-shadow: 0 0 20px rgba(201,168,76,0.4);
+    transform: translateY(-1px);
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer;
+    background: none; border: none;
+  }
+
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--gold);
+    transition: all 0.3s;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(107,26,26,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 50%, rgba(74,14,14,0.5) 0%, transparent 60%),
+      radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, transparent 50%),
+      linear-gradient(180deg, var(--maroon-deep) 0%, var(--dark) 100%);
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+    animation: heroFadeIn 1.2s ease forwards;
+  }
+
+  @keyframes heroFadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 18px;
+    border-radius: 40px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .hero-badge::before, .hero-badge::after {
+    content: '✦';
+    font-size: 8px;
+    opacity: 0.7;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--cream) 30%, var(--gold-light) 60%, var(--cream) 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    color: var(--gold-pale);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+
+  .hero-divider {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin: 24px 0;
+  }
+
+  .hero-divider::before, .hero-divider::after {
+    content: '';
+    flex: 1; max-width: 100px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-divider-icon { color: var(--gold); font-size: 1.1rem; }
+
+  .hero-rating {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 36px;
+  }
+
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 2px; }
+
+  .hero-rating-text {
+    font-size: 0.78rem;
+    color: var(--gold-pale);
+    letter-spacing: 0.1em;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    background-size: 200% 200%;
+    color: var(--maroon-deep);
+    border: none;
+    padding: 14px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.4s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-primary:hover {
+    background-position: right center;
+    box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 13px 36px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.4s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .btn-outline:hover {
+    background: rgba(201,168,76,0.1);
+    box-shadow: 0 0 25px rgba(201,168,76,0.2);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(201,168,76,0.5);
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .hero-scroll-arrow { font-size: 1.2rem; }
+
+  /* ─── ANNIVERSARY BADGE ─── */
+  .anniversary-badge {
+    position: fixed; top: 90px; right: 20px; z-index: 900;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) 0deg, var(--gold-light) 90deg, var(--gold) 180deg, var(--maroon) 270deg, var(--gold) 360deg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    animation: rotateBadge 8s linear infinite;
+    box-shadow: 0 0 20px rgba(201,168,76,0.4);
+    cursor: default;
+  }
+
+  .anniversary-badge-inner {
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    background: var(--maroon-deep);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: absolute;
+  }
+
+  .anniversary-badge-inner .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .anniversary-badge-inner .yrs {
+    font-size: 0.45rem; font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--gold-pale);
+    text-transform: uppercase;
+  }
+
+  @keyframes rotateBadge {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 90px 5%; }
+
+  .section-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .section-title .gold { color: var(--gold); }
+
+  .gold-divider {
+    display: flex; align-items: center; gap: 10px;
+    margin: 20px 0 40px;
+  }
+
+  .gold-divider .line {
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    flex: 1; max-width: 80px;
+  }
+
+  .gold-divider .diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--dark) 60%);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .about-image-frame {
+    position: relative;
+  }
+
+  .about-image-box {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .about-image-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,168,76,0.05) 39px, rgba(201,168,76,0.05) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(201,168,76,0.05) 39px, rgba(201,168,76,0.05) 40px);
+  }
+
+  .about-image-emoji {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    font-size: 4rem;
+  }
+
+  .about-image-emoji .label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--gold);
+    font-style: italic;
+  }
+
+  .about-frame-corner {
+    position: absolute;
+    width: 30px; height: 30px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.6;
+  }
+
+  .tl { top: -10px; left: -10px; border-width: 2px 0 0 2px; }
+  .tr { top: -10px; right: -10px; border-width: 2px 2px 0 0; }
+  .bl { bottom: -10px; left: -10px; border-width: 0 0 2px 2px; }
+  .br { bottom: -10px; right: -10px; border-width: 0 2px 2px 0; }
+
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 28px;
+  }
+
+  .about-stat {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 18px;
+    text-align: center;
+    border-radius: 2px;
+  }
+
+  .about-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .about-stat .lbl {
+    font-size: 0.68rem; color: var(--text-muted);
+    letter-spacing: 0.1em; margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .about-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: rgba(250,246,238,0.8);
+    margin-bottom: 20px;
+  }
+
+  .about-highlight {
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .about-highlight-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  .about-highlight-text {
+    font-size: 0.82rem;
+    color: rgba(250,246,238,0.75);
+    line-height: 1.6;
+  }
+
+  .about-highlight-text strong {
+    display: block;
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  /* ─── MENU ─── */
+  #menu {
+    background: var(--dark);
+  }
+
+  .menu-tabs {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .menu-tab {
+    padding: 8px 22px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--text-muted);
+    background: transparent;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  .menu-tab:hover, .menu-tab.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .menu-card {
+    background: linear-gradient(135deg, rgba(107,26,26,0.3) 0%, rgba(26,10,10,0.8) 100%);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .menu-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201,168,76,0.4);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(201,168,76,0.1);
+  }
+
+  .menu-card-image {
+    height: 190px;
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s;
+  }
+
+  .menu-card:hover .menu-card-image { transform: scale(1.05); }
+
+  .menu-card-image::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(26,10,10,0.8) 100%);
+  }
+
+  .bestseller-tag {
+    position: absolute; top: 12px; left: 12px; z-index: 1;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--maroon-deep);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .menu-card-body {
+    padding: 18px 20px;
+  }
+
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .menu-card-desc {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .menu-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .menu-card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .menu-card-price span { font-size: 0.8rem; }
+
+  .menu-card-tags {
+    display: flex; gap: 6px;
+  }
+
+  .tag {
+    font-size: 0.6rem;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-veg {
+    background: rgba(34,139,34,0.15);
+    border: 1px solid rgba(34,139,34,0.3);
+    color: #90EE90;
+  }
+
+  .tag-nonveg {
+    background: rgba(200,50,50,0.15);
+    border: 1px solid rgba(200,50,50,0.3);
+    color: #FF9999;
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, var(--dark) 100%);
+    text-align: center;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    padding: 40px 28px;
+    border: 1px solid rgba(201,168,76,0.15);
+    background: rgba(255,255,255,0.02);
+    border-radius: 4px;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-card:hover {
+    border-color: rgba(201,168,76,0.35);
+    transform: translateY(-4px);
+    background: rgba(201,168,76,0.04);
+  }
+
+  .service-icon {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 0.8rem;
+    line-height: 1.7;
+    color: rgba(250,246,238,0.6);
+  }
+
+  /* ─── GALLERY ─── */
+  #gallery {
+    background: var(--dark);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .gallery-item:first-child {
+    grid-row: span 2;
+  }
+
+  .gallery-thumb {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 3rem;
+    transition: transform 0.5s;
+    position: relative;
+  }
+
+  .gallery-item:hover .gallery-thumb { transform: scale(1.06); }
+
+  .gallery-thumb::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(26,10,10,0.85) 100%);
+  }
+
+  .gallery-label {
+    position: absolute; bottom: 14px; left: 14px; right: 14px; z-index: 2;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .gallery-overlay {
+    position: absolute; inset: 0; z-index: 3;
+    background: rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-overlay-icon {
+    width: 50px; height: 50px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+
+  /* ─── REVIEWS ─── */
+  #reviews {
+    background: linear-gradient(135deg, var(--maroon-deep) 0%, rgba(26,10,10,0.95) 100%);
+    text-align: center;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .review-card {
+    padding: 32px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    text-align: left;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .review-card:hover {
+    border-color: rgba(201,168,76,0.3);
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-3px);
+  }
+
+  .review-quote {
+    font-size: 3rem;
+    color: var(--gold);
+    opacity: 0.25;
+    font-family: serif;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: rgba(250,246,238,0.8);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  .review-footer {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .review-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--gold) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    flex-shrink: 0;
+  }
+
+  .review-meta .name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--cream);
+  }
+
+  .review-meta .stars {
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+
+  /* ─── ANNIVERSARY ─── */
+  #anniversary {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon-deep) 50%, var(--dark) 100%);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 100px 5%;
+  }
+
+  .anniversary-bg-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+    pointer-events: none;
+  }
+
+  .ring1 { width: 400px; height: 400px; top: -100px; left: -100px; }
+  .ring2 { width: 600px; height: 600px; top: -200px; left: -200px; }
+  .ring3 { width: 300px; height: 300px; bottom: -100px; right: -50px; }
+  .ring4 { width: 500px; height: 500px; bottom: -200px; right: -150px; }
+
+  .anni-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+
+  .anni-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold-pale) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .anni-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--gold-pale);
+    letter-spacing: 0.15em;
+    margin-bottom: 24px;
+  }
+
+  .anni-desc {
+    font-size: 0.85rem;
+    color: rgba(250,246,238,0.65);
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto 36px;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--dark);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .contact-info { }
+
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 18px;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .contact-item:last-child { border-bottom: none; margin-bottom: 0; }
+
+  .contact-icon {
+    width: 48px; height: 48px; min-width: 48px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+
+  .contact-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  .contact-value a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-value a:hover { color: var(--gold); }
+
+  .contact-map {
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+    height: 400px;
+    background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    position: relative;
+  }
+
+  .map-placeholder {
+    font-size: 3rem;
+  }
+
+  .map-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .map-address {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 250px;
+    line-height: 1.6;
+  }
+
+  .map-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--maroon-deep);
+    border: none;
+    padding: 10px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .map-btn:hover { box-shadow: 0 4px 15px rgba(201,168,76,0.3); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--maroon-deep);
+    padding: 60px 5% 30px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .footer-brand .tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .footer-brand p {
+    font-size: 0.8rem;
+    color: rgba(250,246,238,0.5);
+    line-height: 1.8;
+    max-width: 280px;
+  }
+
+  .footer-social {
+    display: flex; gap: 12px; margin-top: 24px;
+  }
+
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+  }
+
+  .social-link:hover {
+    background: rgba(201,168,76,0.1);
+    border-color: var(--gold);
+  }
+
+  .footer-col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 18px;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.78rem;
+    color: rgba(250,246,238,0.55);
+    transition: color 0.3s;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .footer-links a::before {
+    content: '›';
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-copyright {
+    font-size: 0.72rem;
+    color: rgba(250,246,238,0.35);
+  }
+
+  .footer-rating {
+    font-size: 0.72rem;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* ─── FLOATING BUTTONS ─── */
+  .float-buttons {
+    position: fixed; bottom: 80px; right: 20px; z-index: 900;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .float-btn {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .float-btn:hover { transform: scale(1.1); }
+
+  .float-btn-tooltip {
+    position: absolute; right: 60px;
+    background: rgba(26,10,10,0.95);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--cream);
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 3px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .float-btn:hover .float-btn-tooltip { opacity: 1; }
+
+  .float-whatsapp { background: #25D366; }
+  .float-call { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--maroon-deep); }
+
+  /* ─── MOBILE NAV ─── */
+  .mobile-bottom-nav {
+    display: none;
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(26,10,10,0.98);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    backdrop-filter: blur(12px);
+    padding: 8px 0 6px;
+  }
+
+  .mobile-nav-items {
+    display: flex; justify-content: space-around;
+  }
+
+  .mobile-nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+
+  .mobile-nav-item.call {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--maroon-deep);
+    font-weight: 700;
+  }
+
+  .mobile-nav-item .icon { font-size: 1.3rem; }
+  .mobile-nav-item:not(.call):hover { color: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-map { height: 300px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta-desktop { display: none; }
+    .hamburger { display: flex; }
+    .anniversary-badge { width: 65px; height: 65px; top: 80px; right: 12px; }
+    .anniversary-badge-inner { width: 55px; height: 55px; }
+    .anniversary-badge-inner .num { font-size: 1.2rem; }
+    .float-buttons { bottom: 100px; }
+    .mobile-bottom-nav { display: block; }
+    section { padding: 70px 5%; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-outline { width: 240px; justify-content: center; }
+  }
+
+  /* mobile drawer menu */
+  .mobile-menu {
+    position: fixed; top: 70px; left: 0; right: 0; z-index: 999;
+    background: rgba(26,10,10,0.98);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 20px 5%;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s;
+  }
+
+  .mobile-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .mobile-menu ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .mobile-menu a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    text-transform: uppercase;
+    display: block;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    transition: color 0.3s;
+  }
+
+  .mobile-menu a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-crown"></div>
+    <div class="nav-logo-text">
+      Kings Haveli
+      <span>Multi-Cuisine & Banquet</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:7981562535" class="nav-cta">Book Table</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#about" onclick="toggleMenu()">About</a></li>
+    <li><a href="#menu" onclick="toggleMenu()">Menu</a></li>
+    <li><a href="#services" onclick="toggleMenu()">Services</a></li>
+    <li><a href="#gallery" onclick="toggleMenu()">Gallery</a></li>
+    <li><a href="#reviews" onclick="toggleMenu()">Reviews</a></li>
+    <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+    <li><a href="tel:7981562535" onclick="toggleMenu()">📞 Book Table</a></li>
+  </ul>
+</div>
+
+<!-- ANNIVERSARY BADGE -->
+<div class="anniversary-badge" title="5th Anniversary">
+  <div class="anniversary-badge-inner">
+    <span class="num">5</span>
+    <span class="yrs">Years ✦</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Celebrating 5 Years of Royal Excellence</div>
+    <h1 class="hero-title">Experience Royal Dining<br>at Kings Haveli</h1>
+    <p class="hero-subtitle">Multi-Cuisine Restaurant & Banquet Hall — Markapur, AP</p>
+    <div class="hero-divider">
+      <div class="hero-divider-icon">♛</div>
+    </div>
+    <div class="hero-rating">
+      <span class="stars">★★★★☆</span>
+      <span class="hero-rating-text">4.0 · 300+ Reviews · Markapur's Finest</span>
+    </div>
+    <div class="hero-buttons">
+      <a href="tel:7981562535" class="btn-primary">
+        🍽️ Order Now
+      </a>
+      <a href="tel:7981562535" class="btn-outline">
+        📅 Book Table
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-arrow">↓</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-frame fade-in">
+      <div class="about-image-box">
+        <div class="about-image-emoji">
+          <div style="font-size:5rem;">🏰</div>
+          <div class="label">Kings Haveli</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);letter-spacing:0.15em;text-transform:uppercase;">Est. 2019</div>
+        </div>
+      </div>
+      <div class="about-frame-corner tl"></div>
+      <div class="about-frame-corner tr"></div>
+      <div class="about-frame-corner bl"></div>
+      <div class="about-frame-corner br"></div>
+      <div class="about-stats">
+        <div class="about-stat">
+          <div class="num">5+</div>
+          <div class="lbl">Years of Legacy</div>
+        </div>
+        <div class="about-stat">
+          <div class="num">300+</div>
+          <div class="lbl">Happy Reviews</div>
+        </div>
+        <div class="about-stat">
+          <div class="num">50+</div>
+          <div class="lbl">Menu Items</div>
+        </div>
+        <div class="about-stat">
+          <div class="num">500</div>
+          <div class="lbl">Banquet Guests</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text fade-in">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Where Every Meal<br>Feels Like <span class="gold">Royalty</span></h2>
+      <div class="gold-divider">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line" style="background:linear-gradient(270deg,var(--gold),transparent)"></div>
+      </div>
+      <p>Born from a passion for bringing authentic flavors and regal dining experiences to Markapur, Kings Haveli opened its doors in 2019 with a singular vision — to create a space where families gather, memories are made, and every dish tells a story.</p>
+      <p>Nestled in the heart of N.S. Nagar, our kitchen blends the finest Andhra traditions with multi-cuisine mastery — from aromatic Biryanis to sizzling Chinese, from golden Tandooris to hearty Veg spreads — all crafted with the freshest ingredients.</p>
+
+      <div class="about-highlight">
+        <div class="about-highlight-icon">👨‍🍳</div>
+        <div class="about-highlight-text">
+          <strong>Master Chefs</strong>
+          Expert chefs trained in authentic regional and continental cuisines for unmatched flavour.
+        </div>
+      </div>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">🌿</div>
+        <div class="about-highlight-text">
+          <strong>Fresh Ingredients Daily</strong>
+          We source the finest produce every morning to ensure quality in every bite.
+        </div>
+      </div>
+      <div class="about-highlight">
+        <div class="about-highlight-icon">👨‍👩‍👧‍👦</div>
+        <div class="about-highlight-text">
+          <strong>Family-Friendly Ambience</strong>
+          Elegant, welcoming interiors designed for every occasion — from casual meals to grand celebrations.
+        </div>
+      </div>
+
+      <div style="margin-top:30px;">
+        <a href="#menu" class="btn-primary">Explore Our Menu</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto 50px;">
+    <div class="section-label" style="justify-content:center">Royal Kitchen</div>
+    <h2 class="section-title">Curated <span class="gold">Menu</span> Highlights</h2>
+    <div class="gold-divider" style="justify-content:center">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line" style="background:linear-gradient(270deg,var(--gold),transparent)"></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.7;">From royal biryanis to crispy starters, our kitchen crafts each dish with love, spice, and tradition.</p>
+  </div>
+
+  <div class="menu-tabs" id="menuTabs">
+    <button class="menu-tab active" onclick="filterMenu('all')">All Items</button>
+    <button class="menu-tab" onclick="filterMenu('biryani')">🍛 Biryani</button>
+    <button class="menu-tab" onclick="filterMenu('starters')">🍗 Starters</button>
+    <button class="menu-tab" onclick="filterMenu('veg')">🥗 Veg Special</button>
+    <button class="menu-tab" onclick="filterMenu('chinese')">🥢 Chinese</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+
+    <div class="menu-card fade-in" data-cat="biryani">
+      <div class="menu-card-image">
+        🍛
+        <div class="bestseller-tag">⭐ Best Seller</div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Fried Piece Chicken Biryani</div>
+        <div class="menu-card-desc">Juicy fried chicken pieces layered with fragrant basmati, saffron & secret masalas. A Markapur favourite.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>180</div>
+          <div class="menu-card-tags"><span class="tag tag-nonveg">Non-Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card fade-in" data-cat="biryani">
+      <div class="menu-card-image">🌿</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Paneer Biryani</div>
+        <div class="menu-card-desc">Fresh paneer cubes marinated in spiced yogurt, slow-cooked with premium basmati rice and aromatic herbs.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>160</div>
+          <div class="menu-card-tags"><span class="tag tag-veg">Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card fade-in" data-cat="biryani">
+      <div class="menu-card-image">🦐</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Prawn Biryani</div>
+        <div class="menu-card-desc">Coastal-style prawn biryani with whole spices, mint leaves and caramelized onions — coastal soul in every grain.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>220</div>
+          <div class="menu-card-tags"><span class="tag tag-nonveg">Non-Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card fade-in" data-cat="starters">
+      <div class="menu-card-image">
+        🍗
+        <div class="bestseller-tag">⭐ Best Seller</div>
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Chicken Lollipop</div>
+        <div class="menu-card-desc">Crispy, spiced chicken wings shaped into elegant lollipops — our most-ordered starter. Perfectly glazed & fried.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>220</div>
+          <div class="menu-card-tags"><span class="tag tag-nonveg">Non-Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card fade-in" data-cat="starters">
+      <div class="menu-card-image">🧀</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Paneer Kurkure</div>
+        <div class="menu-card-desc">Crispy golden paneer fritters seasoned with chaat masala & served with mint chutney. A vegetarian crowd favourite.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>160</div>
+          <div class="menu-card-tags"><span class="tag tag-veg">Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card fade-in" data-cat="starters">
+      <div class="menu-card-image">🔥</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Mutton Seekh Kebab</div>
+        <div class="menu-card-desc">Hand-minced mutton mixed with fresh herbs and char-grilled on skewers. A smoky, melt-in-mouth delicacy.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>260</div>
+          <div class="menu-card-tags"><span class="tag tag-nonveg">Non-Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card fade-in" data-cat="veg">
+      <div class="menu-card-image">🥘</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Dal Makhani</div>
+        <div class="menu-card-desc">Slow-cooked black lentils in a rich tomato-butter gravy. Served with naan or steamed rice — pure comfort.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>140</div>
+          <div class="menu-card-tags"><span class="tag tag-veg">Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card fade-in" data-cat="chinese">
+      <div class="menu-card-image">🥢</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Chicken Fried Rice</div>
+        <div class="menu-card-desc">Wok-tossed rice with tender chicken strips, soy sauce, spring onions and a secret Chinese blend.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>150</div>
+          <div class="menu-card-tags"><span class="tag tag-nonveg">Non-Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card fade-in" data-cat="chinese">
+      <div class="menu-card-image">🥡</div>
+      <div class="menu-card-body">
+        <div class="menu-card-name">Veg Hakka Noodles</div>
+        <div class="menu-card-desc">Silky noodles stir-fried with crunchy vegetables, chili sauce and a hint of sesame oil. Indo-Chinese at its best.</div>
+        <div class="menu-card-footer">
+          <div class="menu-card-price"><span>₹</span>120</div>
+          <div class="menu-card-tags"><span class="tag tag-veg">Veg</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto 50px;">
+    <div class="section-label" style="justify-content:center">What We Offer</div>
+    <h2 class="section-title">Services Fit for <span class="gold">Kings</span></h2>
+    <div class="gold-divider" style="justify-content:center">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line" style="background:linear-gradient(270deg,var(--gold),transparent)"></div>
+    </div>
+  </div>
+  <div class="services-grid fade-in">
+    <div class="service-card">
+      <span class="service-icon">🍽️</span>
+      <div class="service-title">Dine-In Experience</div>
+      <div class="service-desc">Step into an elegant dining hall with royal décor, attentive service and an atmosphere designed for memorable meals with family and friends.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🛵</span>
+      <div class="service-title">Home Delivery</div>
+      <div class="service-desc">Craving Kings Haveli from your couch? Our swift home delivery brings piping-hot meals to your doorstep across Markapur.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📦</span>
+      <div class="service-title">Takeaway</div>
+      <div class="service-desc">Order ahead and pick up freshly packed meals in minutes. Convenient, quick and always served with the same royal quality.</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏛️</span>
+      <div class="service-title">Banquet Hall</div>
+      <div class="service-desc">Our grand banquet hall accommodates up to 500 guests. Perfect for weddings, receptions, birthdays, corporate events and more.</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:40px;fade-in">
+    <a href="tel:7981562535" class="btn-primary">Enquire About Banquet Hall</a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto 50px;">
+    <div class="section-label" style="justify-content:center">Visual Stories</div>
+    <h2 class="section-title">The Kings Haveli <span class="gold">Gallery</span></h2>
+    <div class="gold-divider" style="justify-content:center">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line" style="background:linear-gradient(270deg,var(--gold),transparent)"></div>
+    </div>
+  </div>
+  <div class="gallery-grid fade-in">
+    <div class="gallery-item">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#4A0E0E,#2D0808)">
+        <div style="font-size:5rem;z-index:1;position:relative">🍛</div>
+        <div class="gallery-label" style="font-size:1.1rem">Signature Biryani</div>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-overlay-icon">⊕</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#3D1A00,#1A0A00)">
+        <div style="font-size:3.5rem;z-index:1;position:relative">🕯️</div>
+        <div class="gallery-label">Royal Dining Hall</div>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-overlay-icon">⊕</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#1A3D00,#0A1A00)">
+        <div style="font-size:3.5rem;z-index:1;position:relative">🥗</div>
+        <div class="gallery-label">Fresh Veg Specials</div>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-overlay-icon">⊕</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#3D0030,#1A0018)">
+        <div style="font-size:3.5rem;z-index:1;position:relative">🎂</div>
+        <div class="gallery-label">Birthday Celebrations</div>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-overlay-icon">⊕</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-thumb" style="background:linear-gradient(135deg,#1A2D3D,#0A1420)">
+        <div style="font-size:3.5rem;z-index:1;position:relative">🍗</div>
+        <div class="gallery-label">Crispy Starters</div>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-overlay-icon">⊕</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto 50px;">
+    <div class="section-label" style="justify-content:center">Royal Guests Say</div>
+    <h2 class="section-title">Customer <span class="gold">Testimonials</span></h2>
+    <div class="gold-divider" style="justify-content:center">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line" style="background:linear-gradient(270deg,var(--gold),transparent)"></div>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted)">4.0 ★ average from 300+ verified guest reviews</p>
+  </div>
+  <div class="reviews-grid fade-in">
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-text">The Chicken Biryani at Kings Haveli is absolutely divine. Rich aroma, perfectly cooked rice, and the chicken was so juicy. Best biryani in Markapur without a doubt!</div>
+      <div class="review-footer">
+        <div class="review-avatar">R</div>
+        <div class="review-meta">
+          <div class="name">Ravi Kumar</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-text">We booked the banquet hall for my daughter's wedding reception. The management was incredibly professional and the food spread was breathtaking. Guests loved every dish!</div>
+      <div class="review-footer">
+        <div class="review-avatar">S</div>
+        <div class="review-meta">
+          <div class="name">Subba Rao</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-text">Excellent ambience, very clean and the service was prompt. The Chicken Lollipop and Chinese starters are a must-try! Great place for family outings.</div>
+      <div class="review-footer">
+        <div class="review-avatar">P</div>
+        <div class="review-meta">
+          <div class="name">Priya Lakshmi</div>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-text">The Paneer Kurkure is something else — crispy outside and soft inside. Paneer Biryani was also great. Kings Haveli truly lives up to its royal name. Highly recommended!</div>
+      <div class="review-footer">
+        <div class="review-avatar">A</div>
+        <div class="review-meta">
+          <div class="name">Anitha Devi</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote">"</div>
+      <div class="review-text">Hosted my birthday party here and it was perfect. The staff was attentive, food was hot and delicious, and the hall was beautifully decorated. Thank you Kings Haveli!</div>
+      <div class="review-footer">
+        <div class="review-avatar">K</div>
+        <div class="review-meta">
+          <div class="name">Kiran Babu</div>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ANNIVERSARY -->
+<section id="anniversary">
+  <div class="anniversary-bg-ring ring1"></div>
+  <div class="anniversary-bg-ring ring2"></div>
+  <div class="anniversary-bg-ring ring3"></div>
+  <div class="anniversary-bg-ring ring4"></div>
+  <div class="anni-content fade-in">
+    <div class="anni-number">05</div>
+    <div class="anni-text">✦ Years of Royal Excellence ✦</div>
+    <h2 class="section-title" style="font-size:clamp(1.6rem,3vw,2.5rem)">Celebrating <span class="gold">5 Glorious Years</span><br>of Kings Haveli</h2>
+    <p class="anni-desc">Since 2019, we've had the privilege of serving over a lakh guests, hosting hundreds of celebrations, and becoming a beloved landmark of Markapur. Here's to many more decades of royal dining, grand events, and unforgettable flavors.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="tel:7981562535" class="btn-primary">🎉 Celebrate With Us</a>
+      <a href="tel:9985084847" class="btn-outline">📞 Call to Book</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-in" style="text-align:center;max-width:600px;margin:0 auto 50px;">
+    <div class="section-label" style="justify-content:center">Find Us</div>
+    <h2 class="section-title">Visit <span class="gold">Kings Haveli</span></h2>
+    <div class="gold-divider" style="justify-content:center">
+      <div class="line"></div>
+      <div class="diamond"></div>
+      <div class="line" style="background:linear-gradient(270deg,var(--gold),transparent)"></div>
+    </div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">
+            Opp. RTC Bus Stand,<br>
+            Register Office Line, N.S. Nagar,<br>
+            Markapur, Andhra Pradesh
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone Numbers</div>
+          <div class="contact-value">
+            <a href="tel:7981562535">📱 79815 62535</a><br>
+            <a href="tel:9985084847">📱 99850 84847</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-value">
+            Mon – Sun: 11:00 AM – 11:00 PM<br>
+            <span style="color:var(--gold);font-size:0.78rem;">Open 7 days a week</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp & Online Order</div>
+          <div class="contact-value">
+            <a href="https://wa.me/917981562535" target="_blank" rel="noopener" style="color:var(--gold)">
+              WhatsApp Us for Orders & Bookings
+            </a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+        <a href="tel:7981562535" class="btn-primary" style="font-size:0.7rem;padding:10px 24px">📞 Call Now</a>
+        <a href="https://wa.me/917981562535" class="btn-outline" style="font-size:0.7rem;padding:9px 24px;color:#25D366;border-color:#25D366;" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div class="contact-map fade-in">
+      <div class="map-placeholder">🗺️</div>
+      <div class="map-text">Kings Haveli, Markapur</div>
+      <div class="map-address">Opp. RTC Bus Stand, Register Office Line, N.S. Nagar, Markapur, Andhra Pradesh</div>
+      <a href="https://maps.google.com/?q=Kings+Haveli+Markapur+Andhra+Pradesh" target="_blank" rel="noopener" class="map-btn">
+        Open in Google Maps ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">♛ Kings Haveli</div>
+      <div class="tagline">Multi-Cuisine Restaurant & Banquet Hall</div>
+      <p>Celebrating 5 years of serving Markapur with royal flavors, warm hospitality and unforgettable dining experiences. Your family's favourite destination for every occasion.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link" title="Facebook">f</a>
+        <a href="#" class="social-link" title="Instagram">📷</a>
+        <a href="https://wa.me/917981562535" class="social-link" title="WhatsApp" target="_blank" rel="noopener">💬</a>
+        <a href="tel:7981562535" class="social-link" title="Call">📞</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Our Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Dine-In</a></li>
+        <li><a href="#services">Home Delivery</a></li>
+        <li><a href="#services">Takeaway</a></li>
+        <li><a href="#services">Banquet Hall</a></li>
+        <li><a href="tel:7981562535">Wedding Events</a></li>
+        <li><a href="tel:7981562535">Birthday Parties</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copyright">© 2024 Kings Haveli, Markapur. All Rights Reserved.</div>
+    <div class="footer-rating">★★★★☆ 4.0 · 300+ Reviews on Google</div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-buttons">
+  <a href="tel:7981562535" class="float-btn float-call" title="Call Now">
+    📞
+    <div class="float-btn-tooltip">Call Now</div>
+  </a>
+  <a href="https://wa.me/917981562535" class="float-btn float-whatsapp" target="_blank" rel="noopener" title="WhatsApp">
+    💬
+    <div class="float-btn-tooltip">WhatsApp Order</div>
+  </a>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<div class="mobile-bottom-nav">
+  <div class="mobile-nav-items">
+    <a href="tel:7981562535" class="mobile-nav-item call">
+      <span class="icon">📞</span>
+      Call Now
+    </a>
+    <a href="#menu" class="mobile-nav-item">
+      <span class="icon">🍽️</span>
+      Menu
+    </a>
+    <a href="https://maps.google.com/?q=Kings+Haveli+Markapur" target="_blank" rel="noopener" class="mobile-nav-item">
+      <span class="icon">📍</span>
+      Location
+    </a>
+    <a href="https://wa.me/917981562535" target="_blank" rel="noopener" class="mobile-nav-item">
+      <span class="icon">💬</span>
+      Order
+    </a>
+  </div>
+</div>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const menu = document.getElementById('mobileMenu');
+    menu.classList.toggle('open');
+  }
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('mobileMenu');
+    const hamburger = document.querySelector('.hamburger');
+    if (!menu.contains(e.target) && !hamburger.contains(e.target)) {
+      menu.classList.remove('open');
+    }
+  });
+
+  // Menu filter
+  function filterMenu(cat) {
+    const cards = document.querySelectorAll('.menu-card');
+    const tabs = document.querySelectorAll('.menu-tab');
+    tabs.forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    cards.forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
